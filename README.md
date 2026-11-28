@@ -2,6 +2,11 @@
 
 Platform ticketing event end-to-end berbasis Next.js App Router, TypeScript, Tailwind CSS, MongoDB, dan Mongoose. Aplikasi mencakup katalog event publik, pemesanan tiket, penerbitan QR, dashboard organizer/admin, gate scanner, CMS FAQ/identitas situs, serta pengelolaan user.
 
+## Tautan
+
+- [Demo aplikasi](https://dantix-tawny.vercel.app)
+- [Repository GitHub](https://github.com/diarjr198/dantix)
+
 ## Teknologi
 
 - Node.js 22 LTS, pnpm, Next.js 16, React 19, TypeScript 5

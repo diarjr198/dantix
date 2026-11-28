@@ -9,7 +9,6 @@ import { OrganizerModel } from '../src/server/models/organizer';
 import { EventModel } from '../src/server/models/event';
 import { TicketTypeModel } from '../src/server/models/ticket-type';
 import { SiteSettingsModel } from '../src/server/models/site-settings';
-import { FaqModel } from '../src/server/models/faq';
 import { generatedEventImage } from '../src/lib/event-image';
 import { DEFAULT_EVENT_TERMS } from '../src/constants/event-terms';
 import { defaultSiteSettings } from '../src/server/site-content';
@@ -19,32 +18,6 @@ const adminEmail = 'demo.admin@tiptip.local';
 const organizerEmail = 'demo.organizer@tiptip.local';
 const gateEmail = 'demo.gate@tiptip.local';
 const seedPassword = 'DemoOrganizer123!';
-const faqs = [
-  [
-    'Apa Itu TipTip?',
-    'TipTip adalah platform tiket konser dan berbagai tiket event unggulan Indonesia. TipTip menjadi platform terbaik bagi promotor, kreator konten hingga afilator untuk monetisasi dari konser, festival, karya, maupun kegiatan mereka.',
-  ],
-  [
-    'Bagaimana cara membeli tiket konser atau tiket event di TipTip?',
-    'Pilih event yang diinginkan, lengkapi data pemesanan, lalu selesaikan pembayaran untuk menerima tiket digital.',
-  ],
-  [
-    'Metode pembayaran apa saja yang tersedia saat ini di TipTip?',
-    'Informasi metode pembayaran tersedia saat menyelesaikan pesanan tiket.',
-  ],
-  [
-    'Bagaimana cara melihat tiket yang telah dibeli?',
-    'Masuk ke akun TipTip lalu buka menu Pesanan untuk melihat riwayat dan tiket yang sudah diterbitkan.',
-  ],
-  [
-    'Bagaimana cara menjadi pengguna atau user di TipTip?',
-    'Pilih Daftar, lengkapi data akun, lalu masuk untuk mulai membeli tiket event.',
-  ],
-  [
-    'Bagaimana cara menjadi promotor atau kreator di TipTip?',
-    'Daftar dan buka Dashboard untuk membuat serta mengelola event Anda.',
-  ],
-] as const;
 const fixtures = [
   [
     '2026-ong-seongwu-fanmeeting-jakarta',
@@ -261,16 +234,17 @@ async function main() {
     { $setOnInsert: { ...defaultSiteSettings, key: 'default' } },
     { upsert: true, returnDocument: 'after' },
   );
-  for (const [sortOrder, [question, answer]] of faqs.entries()) {
-    await FaqModel.findOneAndUpdate(
-      { question },
-      { $set: { question, answer, sortOrder, published: true } },
-      { upsert: true, returnDocument: 'after' },
-    );
-  }
   for (const [slug, title, city, venueName, venueAddress, index] of fixtures) {
+    const rescheduledDates = [
+      Date.UTC(2026, 11, 25, 11),
+      Date.UTC(2026, 11, 29, 12),
+      Date.UTC(2027, 0, 25, 13),
+      Date.UTC(2027, 0, 29, 14),
+      Date.UTC(2027, 1, 9, 15),
+      Date.UTC(2027, 1, 13, 16),
+    ];
     const startsAt = new Date(
-      Date.UTC(
+      rescheduledDates[index] ?? Date.UTC(
         2026,
         10 + Math.floor(index / 6),
         1 + (index % 6) * 4,
